@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send-if - Feed</title>
+    <link rel="stylesheet" href="send.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Send-if</div>
+        <div class="nav" id="mainNav">
+            <button class="nav-btn active" onclick="window.location.href='feed.html'">Feed</button>
+            <button class="nav-btn" onclick="window.location.href='dms.html'">Mensagens</button>
+            <button class="nav-btn" onclick="logout()">Sair</button>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </div>
+
+    <div id="feedScreen">
+        <div class="container">
+            <div class="post-box">
+                <textarea id="newPost" placeholder="O que está acontecendo?" rows="3"></textarea>
+                <button onclick="createPost()">Postar</button>
+            </div>
+            <div id="feedPosts"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Carrega o feed após a inicialização do DB e verifica o login
+        initDB().then(() => {
+            checkLoginAndRedirect('feed.html');
+            if (currentUser) {
+                document.getElementById('userInfo').textContent = `@${currentUser.username}`;
+                loadFeed();
+            }
+        });
+    </script>
+</body>
+</html>

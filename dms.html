@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send-if - Mensagens</title>
+    <link rel="stylesheet" href="send.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Send-if</div>
+        <div class="nav" id="mainNav">
+            <button class="nav-btn" onclick="window.location.href='feed.html'">Feed</button>
+            <button class="nav-btn active" onclick="window.location.href='dms.html'">Mensagens</button>
+            <button class="nav-btn" onclick="logout()">Sair</button>
+        </div>
+        <span class="user-info" id="userInfo"></span>
+    </div>
+
+    <div id="dmScreen">
+        <div class="container">
+            <div id="dmListView">
+                <h2 style="color: #1D7874; margin-bottom: 20px;">Mensagens Diretas</h2>
+                <input type="text" id="newDmUser" placeholder="Iniciar conversa com...">
+                <button onclick="startDM()">Nova Conversa</button>
+                <div class="dm-list" id="dmList"></div>
+            </div>
+            <div id="dmChatView" class="hidden">
+                <button class="back-btn" onclick="backToDmList()">← Voltar</button>
+                <h3 style="color: #1D7874; margin-bottom: 15px;" id="dmChatTitle"></h3>
+                <div class="dm-chat" id="dmMessages"></div>
+                <input type="text" id="dmInput" placeholder="Digite sua mensagem...">
+                <button onclick="sendDM()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Carrega a lista de DMs após a inicialização do DB e verifica o login
+        initDB().then(() => {
+            checkLoginAndRedirect('dms.html');
+            if (currentUser) {
+                document.getElementById('userInfo').textContent = `@${currentUser.username}`;
+                loadDMList();
+            }
+        });
+        
+        document.getElementById('dmInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendDM();
+        });
+    </script>
+</body>
+</html>

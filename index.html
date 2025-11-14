@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send-if - Login</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+    <link rel="stylesheet" href="send.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Send-if</div>
+    </div>
+
+    <div id="authScreen">
+        <div class="auth-container">
+            <h2 class="auth-title">Bem-vindo ao Send-if</h2>
+            <div id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Usuário">
+                <input type="password" id="loginPassword" placeholder="Senha">
+                <button onclick="login()">Entrar</button>
+                <button class="link-btn" onclick="toggleAuth()">Criar conta</button>
+            </div>
+            <div id="registerForm" class="hidden">
+                <input type="text" id="regUsername" placeholder="Usuário">
+                <input type="password" id="regPassword" placeholder="Senha">
+                <button onclick="register()">Criar Conta</button>
+                <button class="link-btn" onclick="toggleAuth()">Já tenho conta</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Inicializa o banco de dados ao carregar a página de login
+        initDB();
+    </script>
+</body>
+</html>
